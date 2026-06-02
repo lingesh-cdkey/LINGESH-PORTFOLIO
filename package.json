@@ -4,13 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "C:\\Progra~1\\nodejs\\node.exe ./node_modules/tsx/dist/cli.mjs server.ts",
-    "build": "C:\\Progra~1\\nodejs\\node.exe ./node_modules/vite/bin/vite.js build && C:\\Progra~1\\nodejs\\node.exe ./node_modules/esbuild/bin/esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "start": "C:\\Progra~1\\nodejs\\node.exe -e \"process.env.NODE_ENV='production'; require('./dist/server.cjs')\"",
-    "clean": "C:\\Progra~1\\nodejs\\node.exe -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
-    "lint": "C:\\Progra~1\\nodejs\\node.exe ./node_modules/typescript/bin/tsc --noEmit",
-    "stop": "for /f \"tokens=5\" %a in ('netstat -ano ^| findstr \":8080\" ^| findstr \"LISTENING\"') do taskkill /PID %a /F",
-    "restart": "C:\\Progra~1\\nodejs\\npm.cmd run stop & C:\\Progra~1\\nodejs\\npm.cmd run dev"
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node -e \"process.env.NODE_ENV='production'; require('./dist/server.cjs')\"",
+    "clean": "node scripts/clean.mjs",
+    "lint": "node scripts/lint.mjs",
+    "stop": "node scripts/stop.mjs",
+    "restart": "npm.cmd run stop & npm.cmd run dev"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
