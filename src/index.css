@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-brand: #00ff88;
+  --color-brand-rgb: 0, 255, 136;
+  --color-bg: #000000;
+  --color-text: #ffffff;
+  --color-surface: #111111;
+  --color-border: #222222;
+  
+  --breakpoint-xs: 475px;
+}
+
+:root.light {
+  --color-bg: #020617;
+  --color-text: #f8fafc;
+  --color-surface: #0f172a;
+  --color-border: #1e293b;
+  --color-brand: #3b82f6;
+  --color-brand-rgb: 59, 130, 246;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-brand) transparent;
+    scrollbar-width: none; /* Hide for clean look */
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  
+  body {
+    @apply bg-bg text-text antialiased selection:bg-brand selection:text-black overflow-x-hidden;
+  }
+}
+
+.btn-brand {
+  @apply bg-brand text-black font-bold py-4 px-8 rounded-2xl transition-all hover:brightness-110 hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(var(--color-brand-rgb),0.2)] hover:shadow-[0_0_40px_rgba(var(--color-brand-rgb),0.4)];
+}
+
+.btn-outline {
+  @apply border border-text/10 hover:border-brand/40 text-sm font-bold py-4 px-8 rounded-2xl transition-all flex items-center justify-center gap-3 bg-surface/50 backdrop-blur-sm hover:-translate-y-1 active:scale-95 text-text/60 hover:text-text;
+}
+
+.badge {
+  @apply border border-text/10 px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold bg-text/5;
+}
+
